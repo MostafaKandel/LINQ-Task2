@@ -2,6 +2,7 @@
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics.X86;
 using System.Threading;
+using System.Xml.Linq;
 using static LINQ_Task2.Data.ListGenerator;
 
 namespace LINQ_Task2
@@ -110,6 +111,7 @@ namespace LINQ_Task2
             #endregion
 
             #region LINQ - Set Operators
+            /*
             
             //1.Find the unique Category names from Product List
             var UniqueCategories = ProductsList.Where(c=> c!=null).Select(p => p.Category).Distinct();
@@ -148,8 +150,44 @@ namespace LINQ_Task2
             {
                 Console.WriteLine(str);
             }
-            
+            */
 
+            #endregion
+
+            #region LINQ - Partitioning Operators
+            //1.Get the first 3 orders from customers in Washington
+            var First3OrdersFromWashington = CustomersList.Where(c => c.City == "Washington") // i din't find this city in xml data may be it has anther name like WA or so
+                                                          .SelectMany(c => c.Orders)
+                                                          .Take(3);
+            //2.Get all but the first 2 orders from customers in Washington.
+            var AllButFirst2OrdersFromWashington = CustomersList.Where(c => c.Country == "Washington")
+                                                                .SelectMany(c => c.Orders)
+                                                                .Skip(2);
+
+            // 3. Return elements starting from the beginning of the array until a number is hit that is less than its position in the array.
+            int[] numbers = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            var result = numbers.TakeWhile((n, index) => n >= index);
+            foreach (var number in result)
+            {
+                Console.WriteLine(number);
+            }
+
+            //4.Get the elements of the array starting from the first element divisible by 3.
+            int[] numbers4 = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            var result4 = numbers4.SkipWhile(n => n % 3 != 0);
+            foreach (var number in result4)
+            {
+                Console.WriteLine(number);
+            }
+
+            //5.Get the elements of the array starting from the first element less than its position.
+            int[] numbers5 = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+
+            var result5 = numbers5.SkipWhile((n, index) => n >= index);
+            foreach (var number in result5)
+            {
+                Console.WriteLine(number);
+            }
 
             #endregion
         }
