@@ -1,6 +1,7 @@
 ﻿using LINQ_Task2.Data;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics.X86;
+using System.Threading;
 using static LINQ_Task2.Data.ListGenerator;
 
 namespace LINQ_Task2
@@ -106,6 +107,50 @@ namespace LINQ_Task2
                 Console.WriteLine($"Category: {item.Category}, Average Price: {item.AveragePrice}");
             }
             */
+            #endregion
+
+            #region LINQ - Set Operators
+            
+            //1.Find the unique Category names from Product List
+            var UniqueCategories = ProductsList.Where(c=> c!=null).Select(p => p.Category).Distinct();
+            foreach (var category in UniqueCategories)
+            {
+                Console.WriteLine(category);
+            }
+            //2.Produce a Sequence containing the unique first letter from both product and customer names.
+            var ProductFirstLetters = ProductsList.Where(p=> !string.IsNullOrEmpty(p.ProductName)).Select(p => p.ProductName[0]);
+            var CustomerFirstLetters = CustomersList.Where(c => !string.IsNullOrEmpty(c.CustomerName)).Select(c => c.CustomerName[0]);
+            var UniqueFirstLetters = ProductFirstLetters.Union(CustomerFirstLetters);
+            foreach (var letter in UniqueFirstLetters)
+            {
+                Console.WriteLine(letter);
+            }
+           
+            //3.Create one sequence that contains the common first letter from both product and customer names.
+          
+            var CommonFirstLetters = ProductFirstLetters.Intersect(CustomerFirstLetters);
+            foreach (var letter in CommonFirstLetters)
+            {
+                Console.WriteLine(letter);
+            }
+
+            //4.Create one sequence that contains the first letters of product names that are not also first letters of customer names.
+            var ProductFirstLettersExceptCustomerLetter = ProductFirstLetters.Except(CustomerFirstLetters);
+            foreach (var letter in ProductFirstLettersExceptCustomerLetter)
+            {
+                Console.WriteLine(letter);
+            }
+            //5.Create one sequence that contains the last Three Characters in each name of all customers and products, including any duplicates
+            var ProductLastThreeChars = ProductsList.Where(p => !string.IsNullOrEmpty(p.ProductName)).Select(p => p.ProductName.Length >= 3 ? p.ProductName.Substring(p.ProductName.Length - 3) : p.ProductName);
+            var CustomerLastThreeChars = CustomersList.Where(c => !string.IsNullOrEmpty(c.CustomerName)).Select(c => c.CustomerName.Length >= 3 ? c.CustomerName.Substring(c.CustomerName.Length - 3) : c.CustomerName);
+            var AllLastThreeChars = ProductLastThreeChars.Concat(CustomerLastThreeChars);
+            foreach (var str in AllLastThreeChars)
+            {
+                Console.WriteLine(str);
+            }
+            
+
+
             #endregion
         }
     }
