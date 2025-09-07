@@ -1,9 +1,13 @@
 ﻿using LINQ_Task2.Data;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data.SqlTypes;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics.X86;
 using System.Threading;
 using System.Xml.Linq;
 using static LINQ_Task2.Data.ListGenerator;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace LINQ_Task2
 {
@@ -155,6 +159,7 @@ namespace LINQ_Task2
             #endregion
 
             #region LINQ - Partitioning Operators
+            /*
             //1.Get the first 3 orders from customers in Washington
             var First3OrdersFromWashington = CustomersList.Where(c => c.City == "Washington") // i din't find this city in xml data may be it has anther name like WA or so
                                                           .SelectMany(c => c.Orders)
@@ -188,8 +193,44 @@ namespace LINQ_Task2
             {
                 Console.WriteLine(number);
             }
+            */
 
             #endregion
+
+            #region LINQ - Quantifiers
+            //1.Determine if any of the words in dictionary_english.txt(Read dictionary_english.txt into Array of String First) contain the substring 'ei'.
+            string[] words = File.ReadAllLines("dictionary_english.txt");
+            bool containsEi = words.Any(word => word.Contains("ei"));
+            Console.WriteLine(containsEi);
+
+
+            //2.Return a grouped a list of products only for categories that have at least one product that is out of stock.
+            var CategoriesWithOutOfStockProducts = ProductsList.GroupBy(p => p.Category).Where(g => g.Any(p => p.UnitsInStock == 0));
+            foreach (var category in CategoriesWithOutOfStockProducts)
+            {
+                Console.WriteLine(category.Key);
+                foreach (var product in category)
+                {
+                    Console.WriteLine($"\tProduct: {product.ProductName}, Units In Stock: {product.UnitsInStock}");
+                }
+            }
+
+
+            //3.Return a grouped a list of products only for categories that have all of their products in stock.
+            var CategoriesWithAllProductsInStock = ProductsList.GroupBy(p => p.Category).Where(g => g.All(p => p.UnitsInStock > 0));
+            foreach (var category in CategoriesWithAllProductsInStock)
+            {
+                Console.WriteLine(category.Key);
+                foreach (var product in category)
+                {
+                    Console.WriteLine($"\tProduct: {product.ProductName}, Units In Stock: {product.UnitsInStock}");
+                }
+            }
+
+
+
+            #endregion
+
         }
     }
 }
