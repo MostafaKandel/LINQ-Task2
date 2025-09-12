@@ -1,12 +1,15 @@
 ﻿using LINQ_Task2.Data;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data.SqlTypes;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics.X86;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Xml.Linq;
 using static LINQ_Task2.Data.ListGenerator;
+using static System.Net.Mime.MediaTypeNames;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace LINQ_Task2
@@ -198,6 +201,7 @@ namespace LINQ_Task2
             #endregion
 
             #region LINQ - Quantifiers
+            /*
             //1.Determine if any of the words in dictionary_english.txt(Read dictionary_english.txt into Array of String First) contain the substring 'ei'.
             string[] words = File.ReadAllLines("dictionary_english.txt");
             bool containsEi = words.Any(word => word.Contains("ei"));
@@ -226,11 +230,41 @@ namespace LINQ_Task2
                     Console.WriteLine($"\tProduct: {product.ProductName}, Units In Stock: {product.UnitsInStock}");
                 }
             }
+            */
+            #endregion
 
+            #region LINQ – Grouping Operators
+
+            //1.Use group by to partition a list of numbers by their remainder when divided by 5
+            List<int> numbers = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+            var numbersByReminderbyFive= numbers.GroupBy(n => n % 5);
+            foreach (var reminderGroup in numbersByReminderbyFive) {
+                Console.WriteLine($"Numbers with a reminder of {reminderGroup.Key} when divided by:");
+                foreach (var number in reminderGroup)
+                {
+                    Console.WriteLine($"{number}");
+                }
+            }
+
+            // 2.	Uses group by to partition a list of words by their first letter.Use dictionary_english.txt for Input
+
+            string[] words = File.ReadAllLines("dictionary_english.txt");
+            var groupByFirstLetter = words.GroupBy(w => char.ToLower(w[0]));
+            foreach (var letterGroup in groupByFirstLetter)
+            {
+                Console.WriteLine($"Words that start with the letter '{letterGroup.Key}':");
+                foreach (var word in letterGroup)
+                {
+                    Console.WriteLine(word);
+                }
+            }
+
+            //3.	Consider this Array as an Input String[] Arr = { "from", "salt", "earn", " last", "near", "form" }Use Group By with a custom comparer that matches words that are consists of the same Characters Together
+
+            string[] Arr = { "from", "salt", "earn", " last", "near", "form" };
 
 
             #endregion
-
         }
     }
 }
